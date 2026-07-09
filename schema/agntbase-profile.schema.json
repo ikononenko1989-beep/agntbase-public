@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agntbase.com/schema/agntbase-profile.schema.json",
+  "title": "Agntbase Profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entity",
+    "canonical_sources",
+    "claims",
+    "source_policy",
+    "freshness",
+    "agent_action_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.0$"
+    },
+    "entity": {
+      "type": "object",
+      "required": ["name", "type", "canonical_url"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "canonical_url": { "type": "string", "format": "uri" },
+        "description": { "type": "string" },
+        "markets": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "canonical_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "url", "purpose"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "purpose": { "type": "string", "minLength": 1 },
+          "priority": { "type": "integer", "minimum": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "status", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "claim": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["approved", "needs_review", "unsupported", "forbidden"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "agent_note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "source_policy": {
+      "type": "object",
+      "required": ["default_priority", "conflict_rule"],
+      "properties": {
+        "default_priority": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "conflict_rule": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "freshness": {
+      "type": "object",
+      "required": ["last_reviewed", "review_cycle_days"],
+      "properties": {
+        "last_reviewed": { "type": "string" },
+        "review_cycle_days": { "type": "integer", "minimum": 1 },
+        "stale_after": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "agent_action_policy": {
+      "type": "object",
+      "required": ["allowed", "requires_human_confirmation", "forbidden"],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requires_human_confirmation": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "forbidden": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

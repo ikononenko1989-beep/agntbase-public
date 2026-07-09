@@ -1,0 +1,20 @@
+{
+  "name": "agntbase-public-reference",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Public reference kit for AI-readable business source-of-truth profiles.",
+  "scripts": {
+    "test": "node scripts/validate-examples.mjs",
+    "validate": "node scripts/validate-examples.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "ai-visibility",
+    "agent-commerce",
+    "source-of-truth",
+    "schema",
+    "json"
+  ],
+  "license": "MIT"
+}

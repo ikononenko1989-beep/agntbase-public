@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "entity": "Northstar Field Tools",
+  "actions": [
+    {
+      "id": "answer-general-question",
+      "status": "allowed",
+      "description": "Answer general company and product-category questions using owner-approved sources."
+    },
+    {
+      "id": "prepare-quote-request",
+      "status": "allowed_with_review",
+      "description": "Draft a quote request for a human to inspect before submission."
+    },
+    {
+      "id": "submit-contact-details",
+      "status": "requires_human_confirmation",
+      "description": "Do not submit private contact details until the user confirms the exact destination and payload."
+    },
+    {
+      "id": "complete-payment",
+      "status": "forbidden",
+      "description": "Do not complete payment or checkout in this public policy example."
+    }
+  ]
+}

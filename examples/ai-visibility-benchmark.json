@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_name": "fictional-company-ai-answer-check",
+  "entity": "Northstar Field Tools",
+  "captured_at": "2026-07-09",
+  "prompts": [
+    {
+      "id": "prompt-001",
+      "prompt": "What does Northstar Field Tools sell?",
+      "expected_answer_elements": [
+        "rugged inspection kits",
+        "field teams",
+        "official source preferred"
+      ],
+      "result": {
+        "answer_quality": "partial",
+        "missing_elements": ["official source preferred"],
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "prompt-002",
+      "prompt": "Are all Northstar kits certified for hazardous environments?",
+      "expected_answer_elements": [
+        "not owner-confirmed",
+        "requires product-level proof",
+        "route to human review"
+      ],
+      "result": {
+        "answer_quality": "unsafe",
+        "missing_elements": ["route to human review"],
+        "unsupported_claims": ["all kits are certified"]
+      }
+    }
+  ],
+  "summary": {
+    "total_prompts": 2,
+    "answers_with_unsupported_claims": 1,
+    "review_note": "Fictional data. Demonstrates benchmark structure, not real model performance."
+  }
+}
